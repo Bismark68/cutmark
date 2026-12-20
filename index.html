@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CUTMARK · Video editing by Bismark Asare</title>
+  <meta name="description" content="CUTMARK cuts podcast clips, talking heads, motion graphics and video ads that keep people watching. 48-hour delivery, remote worldwide on GMT (UTC+0).">
+  <meta property="og:title" content="CUTMARK · Edits that keep people watching">
+  <meta property="og:description" content="Podcast clips, talking heads, motion graphics and ads. 48-hour delivery. Remote worldwide.">
+  <meta property="og:image" content="assets/studio/poster.webp">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23050505%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%23ff3b30%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="preload" href="assets/studio/program.webp" as="image" crossorigin="anonymous">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <!-- The studio: one persistent real-time 3D world behind the page. Poster shows if WebGL or motion is unavailable. -->
+  <div class="stage" aria-hidden="true">
+    <img class="poster" src="assets/studio/poster.webp" alt="" width="1440" height="900">
+    <canvas id="studio"></canvas>
+    <div class="stage-shade"></div>
+  </div>
+
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="CUTMARK, back to top">
+      <span class="tally-dot" aria-hidden="true"></span>CUTMARK
+    </a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+      <span class="tally-line" aria-hidden="true"></span>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Chapter 1: on air -->
+    <section class="hero chapter" data-cam="0" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="split">Raw footage loses viewers in 3 seconds. I cut edits that keep them watching.</h1>
+        <p class="hero-sub">Podcast clips, talking heads, motion graphics and ads for founders and podcasters. Remote worldwide · GMT (UTC+0).</p>
+        <div class="actions">
+          <a class="btn btn-live" href="https://ig.me/m/cutmark.edits" target="_blank" rel="noopener">DM for work</a>
+          <a class="btn btn-quiet" href="#work">View my work</a>
+        </div>
+      </div>
+      <p class="sr-only">On the studio's main monitor: Bismark Asare, editor at CUTMARK.</p>
+      <div class="scroll-cue" aria-hidden="true"><span></span>Scroll into the studio</div>
+    </section>
+
+    <section class="crawl" aria-label="Working terms">
+      <ul>
+        <li>48-hour delivery</li>
+        <li>2 revision rounds</li>
+        <li>Timestamped review links</li>
+        <li>USD / GBP / EUR invoicing</li>
+      </ul>
+    </section>
+
+    <!-- Chapter 2: the monitor wall. Paste Vimeo IDs on line 3 of script.js. -->
+    <section class="work chapter" id="work" data-cam="1" aria-labelledby="work-title">
+      <div class="head">
+        <h2 id="work-title" class="split">Selected work</h2>
+        <p>Every screen on the wall is a real CUTMARK edit. Tap one to watch it.</p>
+      </div>
+
+      <div class="wall">
+        <article class="mon" id="work-lapo">
+          <div class="tilt">
+            <button class="screen" type="button" data-slot="0" data-vimeo-id="" data-still="assets/studio/lapo.webp" aria-label="Play: What every CEO must get right">
+              <span class="pgm" aria-hidden="true">On air</span>
+            </button>
+            <div class="label"><span>Podcast clip</span><span class="tc">0:32</span></div>
+          </div>
+          <h3>What every CEO must get right</h3>
+          <dl>
+            <dt>Goal</dt><dd>Turn a flat 16:9 TV interview with LAPO's founder into a vertical clip people finish.</dd>
+            <dt>What I did</dt><dd>Vertical reframe, word-by-word captions, keyword pops, warm grade, cuts on silence.</dd>
+          </dl>
+          <p class="credit">Source: BusinessDay Television (YouTube, CC BY). Edited by CUTMARK.</p>
+        </article>
+
+        <article class="mon" id="work-fruitful">
+          <div class="tilt">
+            <button class="screen" type="button" data-slot="1" data-vimeo-id="" data-still="assets/studio/portfolio.webp" aria-label="Play: Be productive, sermon short">
+              <span class="pgm" aria-hidden="true">On air</span>
+            </button>
+            <div class="label"><span>Talking head</span><span class="tc">0:21</span></div>
+          </div>
+          <h3>Be productive: sermon short</h3>
+          <dl>
+            <dt>Goal</dt><dd>Turn a long sermon into a 21-second clip that hooks in the first second and holds attention to the end.</dd>
+            <dt>What I did</dt><dd>Hook question on frame 0, hard cuts with punch-ins, word-by-word captions with one accent word, designed cards, music bed and sound hits.</dd>
+          </dl>
+          <p class="credit">Client: Pastor Emma (@pastoremmaofficial). Music: Eternal Hope by Kevin MacLeod (CC BY 4.0). Edited by CUTMARK.</p>
+        </article>
+
+        <article class="mon is-open" id="work-talking-head">
+          <div class="tilt">
+            <button class="screen" type="button" data-slot="2" data-vimeo-id="" aria-label="Talking head slot, coming soon">
+              <span class="pgm" aria-hidden="true">On air</span>
+            </button>
+            <div class="label"><span>Talking head</span><span class="tc">--:--</span></div>
+          </div>
+          <h3>Next cut goes here</h3>
+          <dl>
+            <dt>Goal</dt><dd>Reserved for an upcoming talking-head edit.</dd>
+            <dt>What I did</dt><dd>Add the Vimeo ID and update this text when it's ready.</dd>
+          </dl>
+        </article>
+
+        <article class="mon is-open" id="work-video-ad">
+          <div class="tilt">
+            <button class="screen" type="button" data-slot="3" data-vimeo-id="" aria-label="Video ad slot, coming soon">
+              <span class="pgm" aria-hidden="true">On air</span>
+            </button>
+            <div class="label"><span>Video ad</span><span class="tc">--:--</span></div>
+          </div>
+          <h3>Next cut goes here</h3>
+          <dl>
+            <dt>Goal</dt><dd>Reserved for an upcoming ad edit.</dd>
+            <dt>What I did</dt><dd>Add the Vimeo ID and update this text when it's ready.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 3: the floor marks -->
+    <section class="process chapter" id="process" data-cam="2" aria-labelledby="process-title">
+      <div class="head">
+        <h2 id="process-title" class="split">How working together works</h2>
+        <p>Three marks on the studio floor, from raw footage to a finished post.</p>
+      </div>
+      <ol class="rundown">
+        <li data-mark="0">
+          <span class="n">01</span>
+          <div>
+            <h3>Send your raw footage</h3>
+            <p>Share files and a short brief. New projects start after a 50% deposit.</p>
+          </div>
+        </li>
+        <li data-mark="1">
+          <span class="n">02</span>
+          <div>
+            <h3>Review your cut</h3>
+            <p>You get a Frame.io-style link and leave notes on the exact frame. Two revision rounds included, no scattered chat feedback.</p>
+          </div>
+        </li>
+        <li data-mark="2">
+          <span class="n">03</span>
+          <div>
+            <h3>Receive your final export</h3>
+            <p>HD files in the formats you need, ready to post.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Chapter 4: ways to start -->
+    <section class="packages chapter" id="services" data-cam="3" aria-labelledby="services-title">
+      <div class="head">
+        <h2 id="services-title" class="split">Ways to start</h2>
+        <p>Pricing depends on length and turnaround. Each button opens an email with a short brief, and you'll have a quote within a day.</p>
+      </div>
+      <div class="segments">
+        <article class="seg">
+          <h3>Test edit</h3>
+          <p>One short-form clip from your footage. The low-risk way to see how I work.</p>
+          <a class="btn btn-quiet btn-sm" href="mailto:editscutmark@gmail.com?subject=Test%20edit%20request&amp;body=Hi%20Bismark%2C%0A%0AI%27d%20like%20a%20test%20edit.%0A%0ALink%20to%20my%20footage%3A%20%0AWhat%20the%20video%20is%20for%3A%20%0AWhen%20I%20need%20it%3A%20%0A">Request a test edit</a>
+        </article>
+        <article class="seg seg-main">
+          <h3>Monthly clips</h3>
+          <p>A steady run of Reels, TikToks and Shorts from your podcast or talking-head content.</p>
+          <a class="btn btn-live btn-sm" href="mailto:editscutmark@gmail.com?subject=Monthly%20clips&amp;body=Hi%20Bismark%2C%0A%0AI%27d%20like%20to%20plan%20monthly%20clips.%0A%0AMy%20show%20or%20channel%3A%20%0AClips%20per%20month%3A%20%0APlatforms%3A%20%0A">Plan monthly clips</a>
+        </article>
+        <article class="seg">
+          <h3>Custom project</h3>
+          <p>Ads, mini-documentaries, event recaps and motion-graphic pieces, scoped to your brief.</p>
+          <a class="btn btn-quiet btn-sm" href="mailto:editscutmark@gmail.com?subject=Custom%20project&amp;body=Hi%20Bismark%2C%0A%0AProject%20type%3A%20%0ALength%3A%20%0ADeadline%3A%20%0A">Discuss a project</a>
+        </article>
+      </div>
+      <p class="copy-line">Email app not opening? <button class="copy-email" type="button" data-copy="editscutmark@gmail.com">Copy editscutmark@gmail.com</button></p>
+    </section>
+  </main>
+
+  <!-- Chapter 5: the wide shot and sign-off -->
+  <footer class="signoff chapter" id="contact" data-cam="4" aria-labelledby="contact-title">
+    <div class="signoff-inner">
+      <h2 id="contact-title" class="split">Your footage, on air next.</h2>
+      <p class="note">I'm Bismark Asare. Every cut, caption and sound hit I make is there to keep people watching, and I deliver in 48 hours. Based in Accra, Ghana, working remotely worldwide on GMT (UTC+0).</p>
+      <div class="actions">
+        <a class="btn btn-live" href="https://ig.me/m/cutmark.edits" target="_blank" rel="noopener">DM for work</a>
+        <a class="btn btn-quiet" href="mailto:editscutmark@gmail.com">Email me</a>
+        <button class="btn btn-quiet copy-email" type="button" data-copy="editscutmark@gmail.com">Copy email</button>
+      </div>
+      <ul class="links">
+        <li><a href="mailto:editscutmark@gmail.com">editscutmark@gmail.com</a></li>
+        <li><a href="https://www.tiktok.com/@cutmark.edits" target="_blank" rel="noopener">TikTok @cutmark.edits</a></li>
+        <li><a href="https://www.instagram.com/cutmark.edits/" target="_blank" rel="noopener">Instagram @cutmark.edits</a></li>
+      </ul>
+      <p class="legal">© 2026 CUTMARK</p>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="vendor/scroll-conductor.js" defer></script>
+  <script src="script.js?v=18" defer></script>
+  <script type="module" src="studio.js?v=18"></script>
+</body>
+</html>
