@@ -471,3 +471,25 @@ main, .signoff { position: relative; }
 @media (prefers-reduced-motion: reduce) { .toast { transition: opacity .15s linear; transform: translate(-50%, 0); } }
 /* real <button>s styled as .btn: drop the browser's default face so they match the links */
 button.btn { font-family: inherit; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+
+/* ---- phone hero fix 2026-12-20: in-app browsers are short and often enlarge text ----
+   the copy always fits the width, and always starts below a band kept free for the program monitor
+   (studio.js measures where the copy starts and frames the monitor inside that band) */
+@media (max-width: 819px) {
+  .hero.chapter { padding-top: 34vh; padding-top: 34svh; }
+  .hero-copy { max-width: 100%; min-width: 0; }
+  .hero h1 { max-width: none; font-size: clamp(1.7rem, 7.8vw, 2.5rem); overflow-wrap: break-word; }
+  .hero-sub { max-width: min(36ch, 100%); overflow-wrap: break-word; }
+  .hero .actions { flex-wrap: wrap; }
+}
+@media (max-width: 819px) {
+  /* the call to action stays on the first screen: buttons come right after the headline on phones
+     (the paragraph isn't focusable, so keyboard order is unchanged) */
+  .hero-copy { display: flex; flex-direction: column; }
+  .hero-copy .actions { order: 2; margin-top: .9rem; }
+  .hero-copy .hero-sub { order: 3; margin: 1rem 0 0; }
+  /* header fits even with enlarged system text: narrower brand, tighter nav, nothing clipped */
+  .bar { gap: .6rem; padding-inline: max(14px, var(--gutter) - 6px); }
+  .brand { font-stretch: 100%; flex-shrink: 0; gap: .45rem; }
+  .bar nav { gap: clamp(.55rem, 3.2vw, 1.1rem); min-width: 0; }
+}

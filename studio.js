@@ -215,7 +215,31 @@ function boot() {
   const lerp = THREE.MathUtils.lerp;
   const ease = (t) => t * t * (3 - 2 * t);
   const P = new THREE.Vector3(), T = new THREE.Vector3(), tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
-  function pose(i) { return mobile() ? chapters[i].m : chapters[i].d; }
+  // phones: the opening shot is fitted to the space above the headline, measured on the real screen,
+  // so short in-app browsers and enlarged system text never put the copy over the monitor.
+  const heroCopy = document.querySelector(".hero-copy"), bar = document.querySelector(".bar");
+  const fit = { fov: 50, shift: 0 };
+  const PROG = { cy: 1.72, h: 2.75, w: 2.02, d: 7.8 }; // program monitor incl. bezel + label strip, distance from the phone pose
+  function measureFit() {
+    if (!mobile() || !heroCopy) { fit.shift = 0; return; }
+    const W = innerWidth, H = innerHeight;
+    const top = (bar ? bar.getBoundingClientRect().bottom : 0) + 10;
+    const bottom = Math.min(H, heroCopy.getBoundingClientRect().top + scrollY - 14);
+    const avail = Math.max(110, bottom - top);
+    const byHeight = (PROG.h * H) / (2 * PROG.d * avail);
+    const byWidth = (PROG.w * H) / (2 * PROG.d * 0.78 * W);
+    fit.fov = THREE.MathUtils.clamp((2 * Math.atan(Math.max(byHeight, byWidth)) * 180) / Math.PI, 30, 85);
+    fit.shift = H / 2 - (top + Math.max(top + 110, bottom)) / 2; // px; positive lifts the picture
+  }
+  measureFit();
+  addEventListener("resize", measureFit);
+  if (document.fonts) document.fonts.ready.then(measureFit);
+  if (window.ResizeObserver && heroCopy) new ResizeObserver(measureFit).observe(heroCopy);
+  function pose(i) {
+    if (!mobile()) return chapters[i].d;
+    if (i === 0) return { p: chapters[0].m.p, t: [0, PROG.cy, -1.4], f: fit.fov };
+    return chapters[i].m;
+  }
   function setCamera(progress) {
     const i = Math.floor(progress), j = Math.min(i + 1, chapters.length - 1), t = ease(progress - i);
     const a = pose(Math.min(i, chapters.length - 1)), b = pose(j);
@@ -270,6 +294,9 @@ function boot() {
     pointer.sy += (pointer.y - pointer.sy) * (1 - Math.exp(-3 * dt));
     camera.position.copy(P).add(tmpA.set(pointer.sx * 0.35, -pointer.sy * 0.18, live.dolly * 2.2));
     camera.lookAt(T);
+    const openW = mobile() ? 1 - Math.min(1, Math.max(0, scrollState.smooth || 0)) : 0;
+    if (openW > 0 && fit.shift) camera.setViewOffset(innerWidth, innerHeight, 0, fit.shift * openW, innerWidth, innerHeight);
+    else if (camera.view && camera.view.enabled) camera.clearViewOffset();
     camera.updateProjectionMatrix();
 
     // light rig
