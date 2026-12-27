@@ -1,8 +1,8 @@
 // CUTMARK portfolio
 // Paste your Vimeo links (or just the numbers) here, in card order:
-//   1 LAPO podcast clip, 2 sermon short (Fruitful), 3 talking head, 4 video ad
+//   1 LAPO podcast clip, 2 sermon short (Fruitful), 3 NALA founder story, 4 video ad
 // Any of these work: "123456789", "https://vimeo.com/123456789", "https://vimeo.com/123456789/abc123def0" (unlisted)
-const VIMEO_IDS = ["https://vimeo.com/1256774670", "https://vimeo.com/1256774810", "", ""];
+const VIMEO_IDS = ["https://vimeo.com/1256774670", "https://vimeo.com/1256774810", "https://vimeo.com/1258118028", ""];
 
 // Reads an ID, a vimeo.com link or an unlisted link (with its privacy hash) into { id, hash }.
 function parseVimeo(value) {

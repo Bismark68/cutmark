@@ -106,10 +106,10 @@ function boot() {
   const wallSet = [
     ["assets/studio/kasapreko.webp", ["Podcast clip", "0:07"]],
     ["assets/studio/katana.webp", ["Motion graphics", "0:06"]],
-    ["assets/studio/lapo.webp", ["Podcast clip", "0:32"], 0],
+    ["assets/studio/lapo.webp", ["Podcast clip", "0:18"], 0],
     ["assets/studio/portfolio.webp", ["Showcase reel", "0:31"], 1],
     ["assets/studio/staff.webp", ["Founder clip", "0:25"]],
-    ["assets/studio/jackma.webp", ["Talking head", "0:07"], 2],
+    ["assets/studio/nala.webp", ["Founder story", "0:27"], 2],
     ["assets/studio/rawedit.webp", ["Raw / edited", "0:07"]],
     ["assets/studio/kinetic.webp", ["Kinetic type", "0:07"], 3],
   ];
