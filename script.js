@@ -1,5 +1,6 @@
 // CUTMARK portfolio
-// Paste your Vimeo links (or just the numbers) here, in card order:
+// A card with data-video in index.html plays that file from this site and ignores its Vimeo link.
+// For any other card, paste your Vimeo links (or just the numbers) here, in card order:
 //   1 LAPO podcast clip, 2 sermon short (Fruitful), 3 NALA founder story, 4 video ad
 // Any of these work: "123456789", "https://vimeo.com/123456789", "https://vimeo.com/123456789/abc123def0" (unlisted)
 const VIMEO_IDS = ["https://vimeo.com/1256774670", "https://vimeo.com/1256774810", "https://vimeo.com/1258118028", ""];
@@ -19,6 +20,45 @@ function putOnAir(mon) {
   if (mon && mon.id) history.replaceState(null, "", "#" + mon.id);
 }
 
+// Load each clip's first moments only once its card is on screen, so a tap starts it quickly.
+const nearby = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  e.target.preload = "metadata";
+  nearby.unobserve(e.target);
+}));
+
+// Small MP4 served from this site: no player to download. Tap plays, tap again pauses.
+function addClip(mon, screen, picture) {
+  const label = screen.getAttribute("aria-label");
+  const video = document.createElement("video");
+  video.className = "clip";
+  video.playsInline = true;
+  video.preload = "none";
+  video.poster = screen.dataset.still;
+  video.src = screen.dataset.video;
+  picture.before(video);
+  nearby.observe(video);
+
+  const state = (name) => {
+    screen.classList.toggle("is-loading", name === "loading");
+    screen.classList.toggle("is-playing", name === "playing");
+    screen.setAttribute("aria-label", name === "idle" ? label : label.replace("Play", "Pause"));
+  };
+  video.addEventListener("waiting", () => state("loading"));
+  video.addEventListener("playing", () => state("playing"));
+  video.addEventListener("pause", () => state("idle"));
+  video.addEventListener("ended", () => { video.currentTime = 0; });
+
+  screen.addEventListener("click", () => {
+    putOnAir(mon);
+    if (!video.paused) { video.pause(); return; }
+    document.querySelectorAll("video.clip").forEach((v) => { if (v !== video) v.pause(); });
+    if (video.error) video.load(); // connection dropped earlier: try again
+    state("loading");
+    video.play().catch(() => state("idle"));
+  });
+}
+
 mons.forEach((mon) => {
   const screen = mon.querySelector(".screen");
   const slot = Number(screen.dataset.slot);
@@ -29,7 +69,7 @@ mons.forEach((mon) => {
   if (screen.dataset.still) screen.insertAdjacentHTML("afterbegin", `<span class="still" style="background-image:url('${screen.dataset.still}')"></span>`);
   mon.querySelector(".tilt")?.insertAdjacentHTML("beforeend", '<span class="glare"></span>');
 
-  if (!id) {
+  if (!id && !screen.dataset.video) {
     // Empty slot with nothing to show yet: keep it off the public page (no "coming soon" filler).
     if (!screen.dataset.still) { mon.hidden = true; return; }
     // Real edit, Vimeo link not added yet: send people to watch it on TikTok instead of a dead button.
@@ -43,6 +83,7 @@ mons.forEach((mon) => {
   const picture = document.createElement("span");
   picture.className = "picture";
   screen.appendChild(picture);
+  if (screen.dataset.video) { addClip(mon, screen, picture); return; }
 
   // Thumbnail for a sharp preview; the player itself loads only on tap (fast on mobile data).
   fetch("https://vimeo.com/api/oembed.json?width=640&url=" + encodeURIComponent("https://vimeo.com/" + id + (vimeo.hash ? "/" + vimeo.hash : "")))

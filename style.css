@@ -193,7 +193,7 @@ section { max-width: var(--max); margin: 0 auto; padding: 3.5rem var(--gutter); 
   -webkit-tap-highlight-color: transparent;
 }
 .screen:active { transform: scale(.985); }
-.screen > .picture, .screen > iframe, .screen > .nosignal {
+.screen > .picture, .screen > .clip, .screen > iframe, .screen > .nosignal {
   position: absolute; inset: var(--bezel) var(--bezel) 0; width: calc(100% - 2 * var(--bezel)); height: calc(100% - var(--bezel));
   border: 0; border-radius: 3px 3px 0 0;
 }
@@ -205,6 +205,14 @@ section { max-width: var(--max); margin: 0 auto; padding: 3.5rem var(--gutter); 
   transition: transform .2s var(--ease);
 }
 .screen:hover .picture::after { transform: scale(1.06); }
+.clip { object-fit: cover; background: #0b0b0c; }
+.clip + .picture { background: none; }
+.is-playing .picture::after { opacity: 0; }
+.is-loading .picture::after {
+  background: none; border: 4px solid rgba(255, 255, 255, .3); border-top-color: #fff; box-shadow: none;
+  animation: clip-spin .8s linear infinite;
+}
+@keyframes clip-spin { to { transform: rotate(1turn); } }
 .nosignal {
   display: grid; place-content: center; gap: .35rem; text-align: center; padding: 1rem;
   background: radial-gradient(80% 60% at 50% 40%, #18181b, #0b0b0c 75%);
