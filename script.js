@@ -27,6 +27,11 @@ const nearby = new IntersectionObserver((entries) => entries.forEach((e) => {
   nearby.unobserve(e.target);
 }));
 
+// Weak internet gets the "-lite" copy of each clip, decided up front where the browser can tell us.
+const net = navigator.connection;
+let lite = Boolean(net && (net.saveData || net.downlink < 1.5 || /2g|3g/.test(net.effectiveType)));
+const clipSrc = (file) => (lite ? file.replace(".mp4", "-lite.mp4") : file);
+
 // Small MP4 served from this site: no player to download. Tap plays, tap again pauses.
 function addClip(mon, screen, picture) {
   const label = screen.getAttribute("aria-label");
@@ -35,7 +40,7 @@ function addClip(mon, screen, picture) {
   video.playsInline = true;
   video.preload = "none";
   video.poster = screen.dataset.still;
-  video.src = screen.dataset.video;
+  video.src = clipSrc(screen.dataset.video);
   picture.before(video);
   nearby.observe(video);
 
@@ -44,8 +49,19 @@ function addClip(mon, screen, picture) {
     screen.classList.toggle("is-playing", name === "playing");
     screen.setAttribute("aria-label", name === "idle" ? label : label.replace("Play", "Pause"));
   };
-  video.addEventListener("waiting", () => state("loading"));
-  video.addEventListener("playing", () => state("playing"));
+  // Still stuck after 2 s: carry on from the same moment in the lite copy.
+  let stuck;
+  const rescue = () => {
+    if (video.paused || video.src.endsWith("-lite.mp4")) return;
+    lite = true;
+    const at = video.currentTime;
+    video.src = clipSrc(screen.dataset.video);
+    video.currentTime = at;
+    video.play().catch(() => state("idle"));
+  };
+  const watch = () => { clearTimeout(stuck); stuck = setTimeout(rescue, 2000); };
+  video.addEventListener("waiting", () => { state("loading"); watch(); });
+  video.addEventListener("playing", () => { clearTimeout(stuck); state("playing"); });
   video.addEventListener("pause", () => state("idle"));
   video.addEventListener("ended", () => { video.currentTime = 0; });
 
@@ -54,7 +70,9 @@ function addClip(mon, screen, picture) {
     if (!video.paused) { video.pause(); return; }
     document.querySelectorAll("video.clip").forEach((v) => { if (v !== video) v.pause(); });
     if (video.error) video.load(); // connection dropped earlier: try again
+    if (lite && video.currentTime === 0 && !video.src.endsWith("-lite.mp4")) video.src = clipSrc(screen.dataset.video);
     state("loading");
+    watch();
     video.play().catch(() => state("idle"));
   });
 }
